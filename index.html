@@ -131,7 +131,6 @@
         .skills {
             display: flex;
             justify-content: center;
-            gap: 14px;
             margin-bottom: 26px;
         }
 
@@ -160,7 +159,6 @@
         .links {
             display: flex;
             flex-direction: column;
-            gap: 12px;
         }
 
         .btn {
@@ -189,75 +187,16 @@
             transform: scale(0.98);
         }
 
-        .btn.discord:hover {
-            background: rgba(88, 101, 242, 0.2);
-            border-color: #5865F2;
-            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.25);
-        }
-
         .btn.github:hover {
             background: rgba(255, 255, 255, 0.14);
             border-color: #ffffff;
             box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
         }
-
-        .toast {
-            position: fixed;
-            top: 28px;
-            left: 50%;
-            transform: translate(-50%, -24px) scale(0.95);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(14, 14, 18, 0.94);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-left: 3px solid #23a55a;
-            color: #f2f3f5;
-            padding: 12px 20px;
-            border-radius: 14px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85), 0 0 20px rgba(35, 165, 90, 0.15);
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 100;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translate(-50%, 0) scale(1);
-        }
-
-        .toast-icon {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: rgba(35, 165, 90, 0.16);
-            color: #23a55a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .toast-text { text-align: left; }
-        .toast-title { font-size: 13.5px; font-weight: 600; color: #ffffff; }
-        .toast-sub { font-size: 11.5px; color: #8e8ea0; margin-top: 1px; }
     </style>
 </head>
 <body>
 
     <div class="bg-grid"></div>
-
-    <div class="toast" id="toast">
-        <div class="toast-icon">✓</div>
-        <div class="toast-text">
-            <div class="toast-title">Дискорд скопирован</div>
-            <div class="toast-sub">whyste в буфере обмена</div>
-        </div>
-    </div>
 
     <div class="card" id="card">
         <div class="avatar-wrap">
@@ -287,24 +226,17 @@
         </div>
 
         <div class="links">
-            <a class="btn github" id="gh-btn" href="#" target="_blank">
-                <span id="gh-ico" style="display:flex;"></span>
+            <a class="btn github" href="https://github.com" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="#ffffff">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
                 <span>GitHub</span>
             </a>
-
-            <button class="btn discord" type="button" onclick="copyDiscord()">
-                <span id="dc-ico" style="display:flex;"></span>
-                <span>whyste</span>
-            </button>
         </div>
     </div>
 
     <script>
-        const ghBtn = document.getElementById('gh-btn');
-        ghBtn.href = ['https:', '', 'github.com', 'steamerjava'].join('/');
-
         const card = document.getElementById('card');
-        let toastTimer;
 
         document.addEventListener('mousemove', function(e) {
             const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
@@ -315,44 +247,6 @@
         document.addEventListener('mouseleave', function() {
             card.style.transform = 'rotateY(0deg) rotateX(0deg)';
         });
-
-        function showToast() {
-onst toast = document.getElementById('toast');
-toast.classList.add('show');
-clearTimeout(toastTimer);
-toastTimer = setTimeout(function() {
-toast.classList.remove('show');
-}, 2600);
-}
-function copyDiscord() {
-const text = 'whyste';
-if (navigator.clipboard && window.isSecureContext) {
-navigator.clipboard.writeText(text).then(showToast).catch(function() {
-fallbackCopy(text);
-});
-} else {
-fallbackCopy(text);
-}
-}
-function fallbackCopy(text) {
-const input = document.createElement('textarea');
-input.value = text;
-input.style.position = 'fixed';
-input.style.opacity = '0';
-document.body.appendChild(input);
-input.select();
-document.execCommand('copy');
-document.body.removeChild(input);
-showToast();
-}
-const svgNS = ['http:', '', 'www.w3.org', '2000', 'svg'].join('/');
-function makeIcon(w, h, view, fill, d) {
-const s = document.createElementNS(svgNS, 'svg');
-s.setAttribute('width', w); s.setAttribute('height', h);
-s.setAttribute('viewBox', view); s.setAttribute('fill', fill);
-const p = document.createElementNS(svgNS, 'path');
-p.setAttribute('d', d); s.appendChild(p);
-return s;
-}
-document.getElementById('gh-ico').appendChild(makeIcon(20, 20, '0 0 16 16', '#ffffff', 'M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'));
-document.getElementById('dc-ico').appendChild(makeIcon(21, 21, '0 0 24 24', '#5865F2', 'M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z'));
+    </script>
+</body>
+</html>
