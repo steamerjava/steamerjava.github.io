@@ -78,17 +78,21 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            background: linear-gradient(135deg, #6e45e2 0%, #88d3ce 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 36px;
-            font-weight: 800;
-            color: #ffffff;
-            border: 2px solid rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.25);
             box-shadow: 0 8px 25px rgba(110, 69, 226, 0.4);
             transition: transform 0.4s ease;
+            overflow: hidden;
+            background: #101016;
         }
+
+        .avatar video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            transform: scale(1.18);
+        }
+
 
         .card:hover .avatar {
             transform: scale(1.06);
@@ -303,10 +307,13 @@
     </div>
 
     <div class="card" id="card">
-        <div class="avatar-wrap">
-            <div class="avatar">S</div>
+         <div class="avatar-wrap">
+            <div class="avatar">
+                <video src="cat.mp4" autoplay loop muted playsinline></video>
+            </div>
             <div class="status-dot"></div>
         </div>
+
 
         <h1>steamer</h1>
         <p class="subtitle">• Developer</p>
